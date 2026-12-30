@@ -11,6 +11,17 @@ schema, FAQ schema, and sitemap.
 The demo data has 50 cities and 3 services, so it makes 150 pages. Example pages: Plumber in Austin, Electrician in Dallas, House Cleaning in Houston.
 The prices and ratings in the data file are sample data for the demo.
 
+## Features
+
+- 150 pages from one template + one data file
+- A homepage that links to all the pages
+- Internal linking between the pages
+- Breadcrumb on every page, so visitors and Google can see where the page is
+- Open Graph tags, so pages look good when people share them
+- LocalBusiness schema and FAQ schema on every page
+- A customer reviews section on every page
+- A sitemap with all the page links
+
 ## How to run
 python3 generate.py
 Pages will be inside the `pages` folder.
