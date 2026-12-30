@@ -8,7 +8,7 @@ page by hand. I add a city in `data/cities.json`, run `generate.py`,
 and the new page is ready with title, meta description, LocalBusiness
 schema, FAQ schema, and sitemap.
 
-Example pages: Plumber in Austin, Plumber in Dallas, Plumber in Houston.
+The demo data has 50 cities and 3 services, so it makes 150 pages. Example pages: Plumber in Austin, Electrician in Dallas, House Cleaning in Houston.
 The prices and ratings in the data file are sample data for the demo.
 
 ## How to run
