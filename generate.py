@@ -16,10 +16,17 @@ city_notes = {
  "Denver": "Denver winters are cold, so pipe and heating problems come often.",
  "Phoenix": "Phoenix is very hot in summer, so AC and electric work is in high demand.",
 }
+# Review pool: each page picks different reviews, so pages are not identical.
 reviews = [
  ("Sarah M.", "Booked in the morning, work done same day. Price was clear before start."),
  ("James L.", "Good work and clean finish. I will book again."),
  ("Priya K.", "They came on time and explained the problem in simple words."),
+ ("David R.", "Fair price, no hidden cost. Very happy with the service."),
+ ("Emily T.", "Quick reply and professional work from start to finish."),
+ ("Michael B.", "Fixed the problem in one visit. Highly recommended."),
+ ("Anna S.", "Clean, polite and on time. Booking was very easy."),
+ ("Chris P.", "Good communication. They told me the cost before starting."),
+ ("Laura G.", "Second time booking with them. Same good quality."),
 ]
 CSS = """body{font-family:Arial,sans-serif;margin:0;background:#f4f7fa;color:#14213d}
 header{background:#0a1f44;color:#fff;padding:36px 20px}
@@ -40,7 +47,7 @@ h2{margin-top:0}
 footer{text-align:center;color:#7a8aa0;padding:24px;font-size:13px}"""
 
 urls = []
-for d in data:
+for idx, d in enumerate(data):
     title = f"{d['service']} in {d['city']} - Price, Reviews, Book Online"
     desc = f"Need a {d['service'].lower()} in {d['city']}? Average price {d['price']}/hour, rating {d['rating']}, {d['jobs']} jobs done. Book online."
     schema = {"@context":"https://schema.org","@type":"LocalBusiness",
@@ -54,7 +61,8 @@ for d in data:
     same_city = [x for x in data if x["city"]==d["city"] and x["slug"]!=d["slug"]]
     same_service = [x for x in data if x["service"]==d["service"] and x["slug"]!=d["slug"]][:6]
     links = "".join(f'<a href="{x["slug"]}.html">{x["service"]} in {x["city"]}</a>' for x in same_city+same_service)
-    review_html = "".join(f'<div class="review"><b>{n}</b><p>{t}</p></div>' for n,t in reviews)
+    page_reviews = [reviews[(idx+k) % len(reviews)] for k in range(3)]
+    review_html = "".join(f'<div class="review"><b>{n}</b><p>{t}</p></div>' for n,t in page_reviews)
     html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
