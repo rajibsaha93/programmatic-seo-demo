@@ -1,0 +1,7 @@
+[
+ {"slug":"plumber-in-austin","city":"Austin","service":"Plumber","price":"$90","jobs":1240,"rating":"4.8"},
+ {"slug":"plumber-in-dallas","city":"Dallas","service":"Plumber","price":"$95","jobs":1580,"rating":"4.7"},
+ {"slug":"plumber-in-houston","city":"Houston","service":"Plumber","price":"$85","jobs":2010,"rating":"4.8"},
+ {"slug":"plumber-in-denver","city":"Denver","service":"Plumber","price":"$100","jobs":940,"rating":"4.9"},
+ {"slug":"plumber-in-phoenix","city":"Phoenix","service":"Plumber","price":"$88","jobs":1120,"rating":"4.7"}
+]
